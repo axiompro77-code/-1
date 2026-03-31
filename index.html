@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Владимир Бабин | Внешний финансовый директор</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#182028', // deep graphite / navy-charcoal
+                            accent: '#245E63', // muted teal / deep cyan-green
+                            text: '#2A2F35', // dark graphite for readable text
+                            bg: '#F5F2EB', // warm off-white / light stone
+                            card: '#FCFAF5', // milk white / slightly lighter than bg
+                            border: 'rgba(42, 47, 53, 0.08)' // soft border
+                        }
+                    },
+                    transitionTimingFunction: {
+                        'premium': 'cubic-bezier(0.4, 0.0, 0.2, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5F2EB;
+            color: #2A2F35;
+        }
+
+        /* глобальная текстура шума (premium matte effect) */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.04;
+        }
+
+        /* утилиты для плавной анимации */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* задержки для элементов в сетке */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+        .delay-500 { transition-delay: 500ms; }
+
+        /* премиальные карточки и hover-эффекты */
+        .premium-card {
+            background: #FCFAF5;
+            border: 1px solid rgba(42, 47, 53, 0.06);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.03);
+            transition: all 0.5s ease;
+        }
+        .premium-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.08);
+            border-color: rgba(36, 94, 99, 0.25);
+        }
+
+        /* интерактивные табы */
+        .tab-btn {
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        .tab-btn.active {
+            color: #182028;
+            font-weight: 600;
+        }
+        .tab-btn.active::before {
+            content: '';
+            position: absolute;
+            left: -1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 60%;
+            background-color: #245E63;
+            border-radius: 4px;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* FAQ аккордеон */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-icon {
+            transition: transform 0.4s ease;
+        }
+        details[open] .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        /* кастомный скроллбар */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F5F2EB; }
+        ::-webkit-scrollbar-thumb { background: #b0b5ba; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2A2F35; }
+
+        /* Математика премиальной карусели */
+        .system-carousel-viewport {
+            --c-gap: 1.5rem;
+            --c-n: 3;
+            --actual-w: clamp(300px, 32vw, 400px); 
+        }
+        @media (max-width: 1023px) {
+            .system-carousel-viewport { --c-n: 2; --actual-w: clamp(280px, 38vw, 400px); }
+        }
+        @media (max-width: 767px) {
+            .system-carousel-viewport { --c-n: 1; --actual-w: clamp(260px, 70vw, 400px); }
+        }
+        .system-carousel-viewport {
+            --center-group-w: calc(var(--c-n) * var(--actual-w) + (var(--c-n) - 1) * var(--c-gap));
+            --pad-left: calc(50vw - var(--center-group-w) / 2);
+        }
+        .system-track {
+            display: flex;
+            gap: var(--c-gap);
+            padding-left: var(--pad-left);
+            padding-right: var(--pad-left);
+            transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+            align-items: stretch;
+        }
+        .system-card {
+            flex: 0 0 auto;
+            width: var(--actual-w);
+        }
+
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Sticky Header -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-brand-bg/90 backdrop-blur-md border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tight text-brand-dark flex items-center gap-2">
+                <div class="w-4 h-4 rounded-sm bg-brand-accent"></div>
+                Владимир Бабин
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-text/70">
+                <a href="#unclear-zones" class="hover:text-brand-dark transition-colors">зоны роста</a>
+                <a href="#services" class="hover:text-brand-dark transition-colors">система</a>
+                <a href="#results" class="hover:text-brand-dark transition-colors">результаты</a>
+                <a href="#process" class="hover:text-brand-dark transition-colors">процесс</a>
+            </nav>
+            <a href="#contact" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-brand-dark rounded-lg hover:bg-slate-800 transition-colors shadow-lg shadow-brand-dark/10">
+                обсудить задачу
+            </a>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-brand-dark">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section (Dark Executive Theme) -->
+    <section class="pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden bg-brand-dark text-white relative">
+        <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px); background-size: 60px 60px;"></div>
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
+            
+            <!-- Левая колонка: Текст и CTA -->
+            <div class="reveal lg:col-span-7">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 text-slate-300 text-[10px] sm:text-xs font-semibold tracking-wider uppercase mb-6 border border-white/10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span>
+                    Внешний финансовый директор для малого и среднего бизнеса
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl lg:text-[52px] font-bold leading-[1.15] tracking-tight mb-6">
+                    Строю финансовую систему бизнеса,<br class="hidden xl:block"> чтобы вы управляли по цифрам
+                </h1>
+                
+                <p class="text-[17px] md:text-lg text-white/80 mb-10 max-w-[540px] leading-relaxed font-light">
+                    Внедряю управленческий учет в компаниях малого и среднего бизнеса. Помогаю увидеть реальную прибыль, навести порядок в деньгах и принимать решения на основе цифр.
+                </p>
+                
+                <!-- Маркеры доверия (элегантный стиль) -->
+                <div class="grid sm:grid-cols-2 gap-y-4 gap-x-6 mb-10 max-w-2xl">
+                    <div class="flex items-center gap-3">
+                        <div class="w-1.5 h-1.5 rounded-full bg-brand-accent shrink-0 shadow-[0_0_8px_rgba(36,94,99,0.8)]"></div>
+                        <span class="text-sm md:text-base text-white/80 font-medium">17 лет опыта в финансах</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-1.5 h-1.5 rounded-full bg-brand-accent shrink-0 shadow-[0_0_8px_rgba(36,94,99,0.8)]"></div>
+                        <span class="text-sm md:text-base text-white/80 font-medium">услуги, производство, торговля</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-1.5 h-1.5 rounded-full bg-brand-accent shrink-0 shadow-[0_0_8px_rgba(36,94,99,0.8)]"></div>
+                        <span class="text-sm md:text-base text-white/80 font-medium">выстраиваю систему с нуля</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-1.5 h-1.5 rounded-full bg-brand-accent shrink-0 shadow-[0_0_8px_rgba(36,94,99,0.8)]"></div>
+                        <span class="text-sm md:text-base text-white/80 font-medium">объясняю финансы простым языком</span>
+                    </div>
+                </div>
+
+                <!-- Кнопки CTA -->
+                <div class="flex flex-col sm:flex-row flex-wrap gap-4 items-start">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 bg-brand-accent text-white rounded-xl font-semibold hover:bg-[#1E5B63] transition-all shadow-lg shadow-brand-accent/20 text-center flex items-center justify-center gap-2">
+                        Разобрать вашу ситуацию
+                    </a>
+                    <a href="https://t.me/ceo_babin" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 bg-white/5 text-white rounded-xl font-semibold hover:bg-white/10 border border-white/30 transition-all text-center flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-white/90" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.96 1.25-5.54 3.67-.52.36-.99.53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.29-.48.79-.74 3.08-1.34 5.14-2.23 6.16-2.66 2.95-1.21 3.56-1.42 3.96-1.43.09 0 .28.02.4.11.1.08.13.19.14.28-.01.07.01.18 0 .26z"/></svg>
+                        Написать в Telegram
+                    </a>
+                </div>
+                <p class="mt-5 text-[15px] text-white/60 max-w-lg font-medium">
+                    Начнем с короткого разбора вашей текущей ситуации
+                </p>
+            </div>
+            
+            <!-- Правая колонка: Фото эксперта (Органичная интеграция с радиальной маской) -->
+            <div class="relative reveal delay-200 group lg:col-span-5 h-full min-h-[450px] md:min-h-[550px] flex items-center justify-center mt-8 lg:mt-0">
+                <!-- Контейнер фотографии с радиальной маской для полного растворения краев -->
+                <div class="relative w-full h-[500px] lg:h-[650px]" style="-webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 90%); mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 90%);">
+                    <img src="https://i.yapx.ru/dQUCA.jpg" alt="" class="object-cover w-full h-full object-center transition-transform duration-1000 group-hover:scale-105" />
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Zone Section (Диагностика ситуации) -->
+    <section id="unclear-zones" class="py-12 md:py-16 border-y border-brand-dark/5 bg-brand-bg relative z-10">
+        <div class="max-w-5xl mx-auto px-6">
+            
+            <div class="mb-8 max-w-2xl mx-auto text-center reveal">
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-brand-dark tracking-tight mb-3">Когда бизнесу уже нужна финансовая система</h2>
+                <p class="text-brand-text/80 text-base md:text-lg font-light leading-relaxed">Компания уже работает и зарабатывает, но собственнику не хватает ясности по прибыли, деньгам и эффективности бизнеса.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 md:gap-5 mb-6">
+                <!-- Card 1 -->
+                <div class="premium-card p-5 md:p-6 rounded-2xl reveal delay-100 group flex flex-col h-full">
+                    <h3 class="text-lg md:text-xl font-bold text-brand-dark mb-2">Оборот растет, а свободных денег не хватает</h3>
+                    <p class="text-brand-text/80 text-sm md:text-base leading-relaxed mb-4">Продажи идут, но денег на счетах постоянно не хватает, а платежи приходится контролировать вручную.</p>
+                    
+                    <div class="mt-auto pt-4 border-t border-brand-dark/10">
+                        <div class="text-[10px] uppercase tracking-widest font-bold text-brand-accent/70 mb-1">решение:</div>
+                        <div class="text-sm md:text-base font-semibold text-brand-accent">ддс и платежный календарь.</div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="premium-card p-5 md:p-6 rounded-2xl reveal delay-200 group flex flex-col h-full">
+                    <h3 class="text-lg md:text-xl font-bold text-brand-dark mb-2">По отчетам прибыль есть, а в реальности ее не видно</h3>
+                    <p class="text-brand-text/80 text-sm md:text-base leading-relaxed mb-4">На бумаге бизнес прибыльный, но неясно, сколько он реально зарабатывает и что можно выводить.</p>
+                    
+                    <div class="mt-auto pt-4 border-t border-brand-dark/10">
+                        <div class="text-[10px] uppercase tracking-widest font-bold text-brand-accent/70 mb-1">решение:</div>
+                        <div class="text-sm md:text-base font-semibold text-brand-accent">опиу и разделение прибыли с денежным потоком.</div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="premium-card p-5 md:p-6 rounded-2xl reveal delay-300 group flex flex-col h-full">
+                    <h3 class="text-lg md:text-xl font-bold text-brand-dark mb-2">Непонятно, какие направления приносят деньги</h3>
+                    <p class="text-brand-text/80 text-sm md:text-base leading-relaxed mb-4">Выручка есть, но нет ясности по маржинальности, рентабельности и точкам потерь.</p>
+                    
+                    <div class="mt-auto pt-4 border-t border-brand-dark/10">
+                        <div class="text-[10px] uppercase tracking-widest font-bold text-brand-accent/70 mb-1">решение:</div>
+                        <div class="text-sm md:text-base font-semibold text-brand-accent">юнит-экономика и отчетность по направлениям.</div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="premium-card p-5 md:p-6 rounded-2xl reveal delay-400 group flex flex-col h-full">
+                    <h3 class="text-lg md:text-xl font-bold text-brand-dark mb-2">Решения принимаются на ощущениях, а не на цифрах</h3>
+                    <p class="text-brand-text/80 text-sm md:text-base leading-relaxed mb-4">Решения по расходам, найму и развитию принимаются без финансовой опоры.</p>
+                    
+                    <div class="mt-auto pt-4 border-t border-brand-dark/10">
+                        <div class="text-[10px] uppercase tracking-widest font-bold text-brand-accent/70 mb-1">решение:</div>
+                        <div class="text-sm md:text-base font-semibold text-brand-accent">финмодель и план-факт анализ.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Подводящая фраза -->
+            <div class="reveal delay-500 max-w-3xl mx-auto text-center">
+                <p class="text-base md:text-lg text-brand-dark font-medium leading-relaxed">
+                    Когда эти инструменты собраны в систему, собственник начинает видеть реальную картину бизнеса и управлять увереннее.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services (System Carousel) -->
+    <section id="services" class="py-24 bg-brand-bg relative overflow-x-hidden border-y border-brand-dark/5">
+        
+        <!-- 1. & 2. Заголовок и Подзаголовок -->
+        <div class="max-w-4xl mx-auto px-6 text-center mb-16 reveal">
+            <h2 class="text-3xl md:text-4xl lg:text-[40px] font-bold text-brand-dark tracking-tight mb-5">
+                Что входит в финансовую систему бизнеса
+            </h2>
+            <p class="text-brand-text/70 text-lg md:text-xl font-light leading-relaxed">
+                Выстраиваю систему управленческих инструментов, которая помогает собственнику видеть деньги, прибыль и принимать решения по цифрам.
+            </p>
+        </div>
+
+        <!-- 3. Карусель карточек -->
+        <div class="system-carousel-viewport relative w-full reveal delay-100 pb-4">
+            <div id="system-carousel-track" class="system-track">
+                
+                <!-- Card 1 -->
+                <div class="system-card premium-card bg-brand-card rounded-2xl p-6 md:p-8 flex flex-col">
+                    <div class="text-[11px] uppercase tracking-widest font-bold text-brand-dark/50 bg-brand-dark/5 px-3 py-1.5 rounded-md inline-flex self-start mb-5">
+                        ДДС
+                    </div>
+                    <h3 class="text-xl md:text-[22px] font-bold text-brand-dark leading-snug mb-4">
+                        Движение денежных средств
+                    </h3>
+                    <div class="w-8 h-[2px] bg-brand-accent/30 mb-5"></div>
+                    <p class="text-brand-text/80 text-[15px] leading-relaxed font-medium">
+                        Показывает, откуда приходят деньги и куда они уходят. Помогает заранее видеть кассовые разрывы и управлять ликвидностью.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="system-card premium-card bg-brand-card rounded-2xl p-6 md:p-8 flex flex-col">
+                    <div class="text-[11px] uppercase tracking-widest font-bold text-brand-dark/50 bg-brand-dark/5 px-3 py-1.5 rounded-md inline-flex self-start mb-5">
+                        ОПиУ
+                    </div>
+                    <h3 class="text-xl md:text-[22px] font-bold text-brand-dark leading-snug mb-4">
+                        Отчет о прибыли и убытках
+                    </h3>
+                    <div class="w-8 h-[2px] bg-brand-accent/30 mb-5"></div>
+                    <p class="text-brand-text/80 text-[15px] leading-relaxed font-medium">
+                        Показывает реальную прибыль бизнеса, а не просто остаток на счете. Помогает понять, сколько компания действительно зарабатывает.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="system-card premium-card bg-brand-card rounded-2xl p-6 md:p-8 flex flex-col">
+                    <div class="text-[11px] uppercase tracking-widest font-bold text-brand-dark/50 bg-brand-dark/5 px-3 py-1.5 rounded-md inline-flex self-start mb-5">
+                        Платежный календар
+                    </div>
+                    <h3 class="text-xl md:text-[22px] font-bold text-brand-dark leading-snug mb-4">
+                        Платежный календарь
+                    </h3>
+                    <div class="w-8 h-[2px] bg-brand-accent/30 mb-5"></div>
+                    <p class="text-brand-text/80 text-[15px] leading-relaxed font-medium">
+                        Позволяет планировать платежи и держать под контролем ежедневное движение денег. Снижает хаос в операционном управлении.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="system-card premium-card bg-brand-card rounded-2xl p-6 md:p-8 flex flex-col">
+                    <div class="text-[11px] uppercase tracking-widest font-bold text-brand-dark/50 bg-brand-dark/5 px-3 py-1.5 rounded-md inline-flex self-start mb-5">
+                        Аналитика по направлениям
+                    </div>
+                    <h3 class="text-xl md:text-[22px] font-bold text-brand-dark leading-snug mb-4">
+                        Отчетность по направлениям
+                    </h3>
+                    <div class="w-8 h-[2px] bg-brand-accent/30 mb-5"></div>
+                    <p class="text-brand-text/80 text-[15px] leading-relaxed font-medium">
+                        Показывает, какие продукты, услуги или подразделения приносят прибыль, а какие забирают ресурс. Нужна для решений по развитию и фокусу.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="system-card premium-card bg-brand-card rounded-2xl p-6 md:p-8 flex flex-col">
+                    <div class="text-[11px] uppercase tracking-widest font-bold text-brand-dark/50 bg-brand-dark/5 px-3 py-1.5 rounded-md inline-flex self-start mb-5">
+                        План-факт
+                    </div>
+                    <h3 class="text-xl md:text-[22px] font-bold text-brand-dark leading-snug mb-4">
+                        План-факт анализ
+                    </h3>
+                    <div class="w-8 h-[2px] bg-brand-accent/30 mb-5"></div>
+                    <p class="text-brand-text/80 text-[15px] leading-relaxed font-medium">
+                        Показывает отклонения от плана и помогает понять, почему бизнес идет не по сценарию. Нужен для регулярного управленческого контроля.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="system-card premium-card bg-brand-card rounded-2xl p-6 md:p-8 flex flex-col">
+                    <div class="text-[11px] uppercase tracking-widest font-bold text-brand-dark/50 bg-brand-dark/5 px-3 py-1.5 rounded-md inline-flex self-start mb-5">
+                        Финансовая модель
+                    </div>
+                    <h3 class="text-xl md:text-[22px] font-bold text-brand-dark leading-snug mb-4">
+                        Финансовая модель
+                    </h3>
+                    <div class="w-8 h-[2px] bg-brand-accent/30 mb-5"></div>
+                    <p class="text-brand-text/80 text-[15px] leading-relaxed font-medium">
+                        Позволяет считать решения до того, как в них вложены деньги. Помогает оценивать рост, найм, инвестиции и новые направления.
+                    </p>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="system-card premium-card bg-brand-card rounded-2xl p-6 md:p-8 flex flex-col">
+                    <div class="text-[11px] uppercase tracking-widest font-bold text-brand-dark/50 bg-brand-dark/5 px-3 py-1.5 rounded-md inline-flex self-start mb-5">
+                        Управленческий баланс
+                    </div>
+                    <h3 class="text-xl md:text-[22px] font-bold text-brand-dark leading-snug mb-4">
+                        Управленческий баланс
+                    </h3>
+                    <div class="w-8 h-[2px] bg-brand-accent/30 mb-5"></div>
+                    <p class="text-brand-text/80 text-[15px] leading-relaxed font-medium">
+                        Показывает финансовое состояние бизнеса целиком: активы, обязательства и структуру капитала. Дает понимание устойчивости компании.
+                    </p>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="system-card premium-card bg-brand-card rounded-2xl p-6 md:p-8 flex flex-col">
+                    <div class="text-[11px] uppercase tracking-widest font-bold text-brand-dark/50 bg-brand-dark/5 px-3 py-1.5 rounded-md inline-flex self-start mb-5">
+                        Ключевые показатели
+                    </div>
+                    <h3 class="text-xl md:text-[22px] font-bold text-brand-dark leading-snug mb-4">
+                        Дашборд собственника
+                    </h3>
+                    <div class="w-8 h-[2px] bg-brand-accent/30 mb-5"></div>
+                    <p class="text-brand-text/80 text-[15px] leading-relaxed font-medium">
+                        Собирает главные цифры в одном месте. Позволяет быстро видеть состояние бизнеса без погружения в множество таблиц.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 4. Нижний control bar -->
+        <div class="mt-12 flex flex-col items-center justify-center gap-6 relative z-20 reveal delay-200">
+            <!-- Стрелки -->
+            <div class="flex items-center gap-4">
+                <button id="system-btn-prev" class="w-14 h-14 rounded-full border border-brand-dark/15 flex items-center justify-center text-brand-dark hover:bg-brand-dark hover:text-white transition-all duration-300">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button id="system-btn-next" class="w-14 h-14 rounded-full border border-brand-dark/15 flex items-center justify-center text-brand-dark hover:bg-brand-dark hover:text-white transition-all duration-300">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+
+            <!-- Счетчик и индикатор -->
+            <div class="flex flex-col items-center gap-3">
+                <div class="text-[13px] font-bold text-brand-dark/50 tracking-[0.25em] font-mono">
+                    <span id="system-counter-current" class="text-brand-dark">02</span> / 08
+                </div>
+                <div class="w-32 h-[2px] bg-brand-dark/10 rounded-full overflow-hidden">
+                    <div id="system-progress-fill" class="h-full bg-brand-dark transition-all duration-500 w-[25%]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Подводящая фраза -->
+        <div class="mt-12 md:mt-14 max-w-3xl mx-auto px-6 text-center reveal delay-300">
+            <p class="text-lg md:text-xl font-medium text-brand-dark leading-relaxed">
+                Когда эти инструменты работают как единая система, собственник видит реальную картину бизнеса и принимает решения по цифрам, а не на ощущениях.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Video Continuation Section -->
+    <section class="pb-24 pt-8 md:pt-12 bg-brand-bg relative z-10">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="reveal flex flex-col items-center">
+                <!-- Аккуратная подпись -->
+                <p class="text-[12px] md:text-[13px] font-bold tracking-[0.15em] uppercase text-brand-dark/40 mb-8 text-center">
+                    как финансовая система собирается в единое управление
+                </p>
+                
+                <!-- Контейнер видео -->
+                <div class="w-full relative rounded-2xl md:rounded-[2rem] overflow-hidden border border-brand-dark/10 shadow-[0_20px_60px_-15px_rgba(24,32,40,0.08)] bg-brand-card">
+                    <div style="position: relative; padding-top: 56.25%; width: 100%">
+                        <iframe
+                            src="https://kinescope.io/embed/vwJ4iFntJwvMQv1guAF2Nw"
+                            allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;"
+                            frameborder="0"
+                            allowfullscreen
+                            style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagnostic Test Section -->
+    <section id="diagnostic-test" class="py-24 bg-brand-bg relative z-10 border-t border-brand-dark/5">
+        <div class="max-w-3xl mx-auto px-6" id="test-wrapper">
+            <!-- Start Screen -->
+            <div id="test-start" class="premium-card p-8 md:p-12 rounded-[2rem] text-center reveal">
+                <div class="text-[11px] uppercase tracking-widest font-bold text-brand-accent mb-4">диагностика</div>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">Какая финансовая система нужна вашему бизнесу сейчас</h2>
+                <p class="text-brand-text/80 text-lg mb-8 max-w-xl mx-auto">Ответьте на 8 вопросов и получите понятный вывод: где у вас главный финансовый разрыв и с каких инструментов логично начинать.</p>
+                <button id="btn-start-test" class="px-8 py-4 bg-brand-dark text-white rounded-xl font-semibold hover:bg-slate-800 transition-all shadow-lg shadow-brand-dark/10">Начать диагностику</button>
+            </div>
+
+            <!-- Question Screen (hidden) -->
+            <div id="test-question" class="premium-card p-6 md:p-10 rounded-[2rem] hidden opacity-0 transition-opacity duration-500 relative">
+                <div class="mb-8">
+                    <div class="flex justify-between items-end mb-3">
+                        <span class="text-xs font-bold text-brand-dark/40 uppercase tracking-widest">вопрос <span id="q-current">1</span> из 8</span>
+                        <!-- Кнопка назад -->
+                        <button id="btn-prev-question" class="text-brand-dark/40 hover:text-brand-dark transition-colors text-xs font-bold uppercase tracking-widest flex items-center gap-1 hidden">
+                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            назад
+                        </button>
+                    </div>
+                    <div class="w-full h-1 bg-brand-dark/5 rounded-full overflow-hidden">
+                        <div id="q-progress" class="h-full bg-brand-accent transition-all duration-300 w-[12.5%]"></div>
+                    </div>
+                </div>
+                
+                <h3 id="q-title" class="text-xl md:text-2xl font-bold text-brand-dark mb-6">Насколько у вас сейчас понятна реальная ситуация с деньгами в бизнесе?</h3>
+                
+                <div id="q-options" class="space-y-3">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+
+            <!-- Result Screen (hidden) -->
+            <div id="test-result" class="premium-card p-8 md:p-12 rounded-[2rem] hidden opacity-0 transition-opacity duration-500 text-center">
+                <div class="text-[11px] uppercase tracking-widest font-bold text-brand-accent mb-4">результат диагностики</div>
+                <h3 id="r-title" class="text-2xl md:text-3xl font-bold text-brand-dark mb-4">Вам нужна базовая финансовая опора</h3>
+                <p id="r-desc" class="text-brand-text/80 text-base md:text-lg mb-8 max-w-xl mx-auto">Сначала нужно навести порядок в деньгах и базовой управленческой отчетности.</p>
+                
+                <!-- Блок персонализации (Что показала диагностика) -->
+                <div id="r-personalization" class="bg-brand-card rounded-xl p-6 mb-6 text-left border border-brand-dark/5 shadow-sm">
+                    <div class="text-xs font-bold text-brand-dark/50 uppercase tracking-widest mb-3">что показала диагностика:</div>
+                    <ul id="r-theses" class="space-y-2 text-brand-text/90 font-medium text-sm md:text-base list-disc list-inside marker:text-brand-accent">
+                        <!-- Theses injected via JS -->
+                    </ul>
+                </div>
+
+                <div class="bg-brand-bg rounded-xl p-6 mb-8 text-left border border-brand-dark/5">
+                    <div class="text-xs font-bold text-brand-dark/50 uppercase tracking-widest mb-3">что рекомендую внедрить:</div>
+                    <ul id="r-list" class="space-y-2 text-brand-dark font-medium text-sm md:text-base">
+                        <!-- List injected via JS -->
+                    </ul>
+                </div>
+
+                <div class="flex flex-col items-center gap-4">
+                    <a href="#contact" id="r-cta" class="inline-flex px-8 py-4 bg-brand-accent text-white rounded-xl font-semibold hover:bg-[#1E5B63] transition-all shadow-lg shadow-brand-accent/20 w-full sm:w-auto justify-center">
+                        Разобрать, как собрать такую систему под ваш бизнес
+                    </a>
+                    <button id="btn-restart-test" class="text-sm font-medium text-brand-dark/40 hover:text-brand-dark transition-colors underline underline-offset-4 decoration-brand-dark/20 hover:decoration-brand-dark/40">
+                        пройти диагностику заново
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results (Darker Contrast Section) -->
+    <section id="results" class="py-24 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4 text-white">что получает бизнес</h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto font-light">результат работы - не просто таблицы, а прозрачная среда для принятия точных решений.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="border border-white/10 bg-white/5 backdrop-blur-sm p-8 rounded-2xl reveal delay-100 text-center">
+                    <div class="text-brand-accent text-5xl font-bold mb-4 font-mono"><span class="counter" data-target="100">0</span>%</div>
+                    <h3 class="text-xl font-bold mb-2">контроль средств</h3>
+                    <p class="text-slate-400 text-sm">каждый рубль учтен. нулевой риск внезапных кассовых разрывов.</p>
+                </div>
+                <div class="border border-white/10 bg-white/5 backdrop-blur-sm p-8 rounded-2xl reveal delay-200 text-center">
+                    <div class="text-brand-accent text-5xl font-bold mb-4 font-mono">до <span class="counter" data-target="30">0</span>%</div>
+                    <h3 class="text-xl font-bold mb-2">рост рентабельности</h3>
+                    <p class="text-slate-400 text-sm">за счет отказа от убыточных направлений и оптимизации костов.</p>
+                </div>
+                <div class="border border-white/10 bg-white/5 backdrop-blur-sm p-8 rounded-2xl reveal delay-300 text-center">
+                    <div class="text-brand-accent text-5xl font-bold mb-4 font-mono"><span class="counter" data-target="24">0</span>/7</div>
+                    <h3 class="text-xl font-bold mb-2">дашборд собственника</h3>
+                    <p class="text-slate-400 text-sm">понятная сводка ключевых метрик доступна в любой момент времени.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="py-24">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="mb-16 text-center reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark tracking-tight mb-4">как проходит работа</h2>
+                <p class="text-brand-text/80 text-lg">понятный и прозрачный алгоритм внедрения финансовой дисциплины.</p>
+            </div>
+
+            <div class="relative border-l-2 border-brand-dark/10 ml-4 md:ml-0 md:border-none space-y-12">
+                <!-- Step 1 -->
+                <div class="relative pl-8 md:pl-0 md:flex items-center gap-8 reveal delay-100">
+                    <div class="absolute left-[-9px] md:relative md:left-0 md:flex-shrink-0 w-4 h-4 rounded-full bg-brand-accent border-4 border-brand-bg shadow-sm md:w-16 md:h-16 md:bg-brand-card md:border md:border-brand-dark/10 md:flex md:items-center md:justify-center md:text-xl md:font-bold md:text-brand-dark">
+                        <span class="hidden md:inline">01</span>
+                    </div>
+                    <div class="md:flex-1 premium-card p-6 md:p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">диагностика и аудит</h3>
+                        <p class="text-brand-text/80 text-sm">анализирую текущее состояние учета, выявляю ошибки, определяю точки потерь. формируем дорожную карту изменений.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative pl-8 md:pl-0 md:flex items-center gap-8 reveal delay-200">
+                    <div class="absolute left-[-9px] md:relative md:left-0 md:flex-shrink-0 w-4 h-4 rounded-full bg-brand-accent border-4 border-brand-bg shadow-sm md:w-16 md:h-16 md:bg-brand-card md:border md:border-brand-dark/10 md:flex md:items-center md:justify-center md:text-xl md:font-bold md:text-brand-dark">
+                        <span class="hidden md:inline">02</span>
+                    </div>
+                    <div class="md:flex-1 premium-card p-6 md:p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">настройка отчетности</h3>
+                        <p class="text-brand-text/80 text-sm">собираем архитектуру ддс, опиу и баланса. настраиваем автоматический или полуавтоматический сбор данных без рутины.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative pl-8 md:pl-0 md:flex items-center gap-8 reveal delay-300">
+                    <div class="absolute left-[-9px] md:relative md:left-0 md:flex-shrink-0 w-4 h-4 rounded-full bg-brand-accent border-4 border-brand-bg shadow-sm md:w-16 md:h-16 md:bg-brand-card md:border md:border-brand-dark/10 md:flex md:items-center md:justify-center md:text-xl md:font-bold md:text-brand-dark">
+                        <span class="hidden md:inline">03</span>
+                    </div>
+                    <div class="md:flex-1 premium-card p-6 md:p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">инструменты контроля</h3>
+                        <p class="text-brand-text/80 text-sm">внедряем платежный календарь, регламенты согласования оплат. деньги бизнеса под защитой.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative pl-8 md:pl-0 md:flex items-center gap-8 reveal delay-400">
+                    <div class="absolute left-[-9px] md:relative md:left-0 md:flex-shrink-0 w-4 h-4 rounded-full bg-brand-dark border-4 border-brand-bg shadow-sm md:w-16 md:h-16 md:bg-brand-dark md:border-none md:flex md:items-center md:justify-center md:text-xl md:font-bold md:text-white">
+                        <span class="hidden md:inline">04</span>
+                    </div>
+                    <div class="md:flex-1 bg-brand-card border border-brand-dark/10 p-6 md:p-8 rounded-2xl shadow-sm">
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">сопровождение и решения</h3>
+                        <p class="text-brand-text/80 text-sm">ежемесячный совет директоров. разбираем результаты, корректируем стратегию, принимаем решения на основе точных цифр.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Proposal Section -->
+    <section id="interactive-proposal" class="py-24 bg-brand-bg relative z-10 border-t border-brand-dark/5">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12 md:mb-16 reveal">
+                <div class="text-[11px] uppercase tracking-widest font-bold text-brand-accent mb-4">формат работы</div>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">Как может выглядеть работа под вашу ситуацию</h2>
+                <p class="text-brand-text/80 text-lg max-w-2xl mx-auto">Выберите сценарий, который ближе вашему бизнесу, и посмотрите: с чего обычно начинается работа, что может в нее входить и к какому результату она приводит.</p>
+            </div>
+
+            <!-- Сценарии (Карточки) -->
+            <div class="grid md:grid-cols-2 gap-4 mb-8 reveal delay-100" id="proposal-cards">
+                <!-- Карточки генерируются через JS -->
+            </div>
+
+            <!-- Детальное предложение (скрыто по умолчанию) -->
+            <div id="proposal-detail" class="hidden opacity-0 transition-opacity duration-500 premium-card p-6 md:p-10 rounded-[2rem] border-brand-accent/30 shadow-lg relative overflow-hidden">
+                <!-- Детальный контент генерируется через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 border-t border-brand-dark/5">
+        <div class="max-w-3xl mx-auto px-6 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-dark tracking-tight mb-10 text-center">частые вопросы</h2>
+            
+            <div class="space-y-4">
+                <details class="premium-card rounded-xl group" name="faq">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-dark">
+                        чем финансовый директор отличается от бухгалтера?
+                        <span class="faq-icon transition group-open:rotate-45">
+                            <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-brand-text/80 text-sm p-6 pt-0 leading-relaxed border-t border-brand-dark/5 mt-2">
+                        бухгалтер работает с прошлым: налоги, отчетность для фнс, закрывающие документы. финансовый директор работает с будущим: маржинальность, кассовые разрывы, прибыль и стратегия. мы не заменяем бухгалтера, мы работаем в связке, чтобы собственник принимал управленческие решения.
+                    </div>
+                </details>
+
+                <details class="premium-card rounded-xl group" name="faq">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-dark">
+                        подойдет ли услуга, если учет сейчас в хаосе?
+                        <span class="faq-icon transition group-open:rotate-45">
+                            <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-brand-text/80 text-sm p-6 pt-0 leading-relaxed border-t border-brand-dark/5 mt-2">
+                        да, именно для этого меня и приглашают. первый этап работы - наведение порядка и создание структуры из хаоса. мы соберем данные, восстановим картину и выстроим прозрачную систему с нуля.
+                    </div>
+                </details>
+
+                <details class="premium-card rounded-xl group" name="faq">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-brand-dark">
+                        с какими нишами вы не работаете?
+                        <span class="faq-icon transition group-open:rotate-45">
+                            <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-brand-text/80 text-sm p-6 pt-0 leading-relaxed border-t border-brand-dark/5 mt-2">
+                        я не работаю с микробизнесом (выручка до 15 млн руб в год), так как там пока нечего масштабировать сложными инструментами. также не беру в работу стартапы без готовой бизнес-модели.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section (Dark Theme) -->
+    <section id="contact" class="py-24 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-white/5 transform skew-x-12 translate-x-32 hidden lg:block"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Левая часть: Смысловой итог -->
+                <div class="reveal">
+                    <h2 class="text-4xl font-bold tracking-tight mb-6">финансовая система - это опора для решений</h2>
+                    <p class="text-slate-400 text-lg mb-12 font-light leading-relaxed max-w-md">
+                        Если вам важно видеть реальную прибыль, планировать рост без кассовых разрывов и принимать решения с опорой на цифры, это стоит обсудить.
+                    </p>
+                    
+                    <!-- Вторичные контакты (тихий блок) -->
+                    <div class="pt-8 border-t border-white/10">
+                        <div class="text-[11px] text-slate-500 uppercase tracking-widest font-bold mb-5">если удобнее другой канал связи:</div>
+                        <div class="flex flex-col sm:flex-row gap-8">
+                            <div>
+                                <div class="text-xs text-slate-600 mb-1">телефон</div>
+                                <a href="tel:+79272021993" class="text-slate-500 hover:text-slate-300 transition-colors text-sm">+7 927 202-19-93</a>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-600 mb-1">email</div>
+                                <a href="mailto:cfo.service@yandex.ru" class="text-slate-500 hover:text-slate-300 transition-colors text-sm">cfo.service@yandex.ru</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая часть: Главное действие -->
+                <div class="reveal delay-200">
+                    <div class="bg-white/5 border border-white/10 backdrop-blur-md p-8 md:p-10 rounded-3xl shadow-2xl relative flex flex-col items-center justify-center text-center h-full min-h-[360px]">
+                        <div class="w-16 h-16 rounded-full bg-brand-accent/20 flex items-center justify-center mb-5 border border-brand-accent/30 shadow-[0_0_30px_rgba(36,94,99,0.3)]">
+                            <svg class="w-8 h-8 text-brand-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.96 1.25-5.54 3.67-.52.36-.99.53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.29-.48.79-.74 3.08-1.34 5.14-2.23 6.16-2.66 2.95-1.21 3.56-1.42 3.96-1.43.09 0 .28.02.4.11.1.08.13.19.14.28-.01.07.01.18 0 .26z"/></svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white mb-3">Начать диалог напрямую</h3>
+                        <p class="text-slate-400 text-sm mb-8 max-w-sm font-light leading-relaxed">
+                            самый быстрый способ связаться со мной. опишите вашу ситуацию в свободной форме, и мы договоримся о коротком звонке для разбора.
+                        </p>
+                        <a href="https://t.me/ceo_babin" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-10 py-4 bg-brand-accent text-white rounded-xl font-semibold hover:bg-[#1E5B63] transition-all shadow-lg shadow-brand-accent/20 flex items-center justify-center gap-3">
+                            перейти в Telegram
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-[#11171D] border-t border-white/5 text-slate-500 text-sm text-center">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>© 2026 Владимир Бабин. внешний финансовый директор.</div>
+            <div class="flex gap-6">
+                <a href="https://t.me/ceo_babin" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">telegram</a>
+                <a href="#" class="hover:text-white transition-colors">whatsapp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Интерактивные скрипты -->
+    <script>
+        // 1. Плавное появление элементов при скролле
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.querySelector('.counter')) {
+                        startCounters(entry.target);
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+        const revealObserver = new IntersectionObserver(revealCallback, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 2. Логика табов
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // 3. Динамические счетчики (блок результатов)
+        function startCounters(container) {
+            const counters = container.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                
+                let current = 0;
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // 4. Sticky Header тень
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm', 'border-brand-dark/10');
+                header.classList.remove('border-transparent');
+            } else {
+                header.classList.remove('shadow-sm', 'border-brand-dark/10');
+                header.classList.add('border-transparent');
+            }
+        });
+
+        // 5. Логика премиальной карусели
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('system-carousel-track');
+            const btnPrev = document.getElementById('system-btn-prev');
+            const btnNext = document.getElementById('system-btn-next');
+            const counterCurrent = document.getElementById('system-counter-current');
+            const progressBar = document.getElementById('system-progress-fill');
+            
+            if(!track) return;
+
+            const totalCards = 8;
+            let activeIndex = 1; 
+
+            function updateCarousel() {
+                track.style.transform = `translateX(calc(-1 * ${activeIndex} * (var(--actual-w) + var(--c-gap))))`;
+                counterCurrent.textContent = (activeIndex + 1).toString().padStart(2, '0');
+                const progress = ((activeIndex + 1) / totalCards) * 100;
+                progressBar.style.width = `${progress}%`;
+                
+                if (activeIndex === 0) {
+                    btnPrev.classList.add('opacity-30', 'pointer-events-none');
+                } else {
+                    btnPrev.classList.remove('opacity-30', 'pointer-events-none');
+                }
+
+                if (activeIndex === totalCards - 1) {
+                    btnNext.classList.add('opacity-30', 'pointer-events-none');
+                } else {
+                    btnNext.classList.remove('opacity-30', 'pointer-events-none');
+                }
+            }
+
+            btnPrev.addEventListener('click', () => {
+                if (activeIndex > 0) {
+                    activeIndex--;
+                    updateCarousel();
+                }
+            });
+
+            btnNext.addEventListener('click', () => {
+                if (activeIndex < totalCards - 1) {
+                    activeIndex++;
+                    updateCarousel();
+                }
+            });
+
+            let startX = 0;
+            let isDragging = false;
+
+            track.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                isDragging = true;
+            }, {passive: true});
+
+            track.addEventListener('touchend', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                
+                const endX = e.changedTouches[0].clientX;
+                const diff = startX - endX;
+
+                if (diff > 50 && activeIndex < totalCards - 1) {
+                    activeIndex++;
+                } else if (diff < -50 && activeIndex > 0) {
+                    activeIndex--;
+                }
+                updateCarousel();
+            });
+
+            updateCarousel();
+        });
+
+        // 6. Усиленная логика диагностического теста
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnStart = document.getElementById('btn-start-test');
+            const screenStart = document.getElementById('test-start');
+            const screenQuestion = document.getElementById('test-question');
+            const screenResult = document.getElementById('test-result');
+            
+            const qTitle = document.getElementById('q-title');
+            const qOptions = document.getElementById('q-options');
+            const qCurrent = document.getElementById('q-current');
+            const qProgress = document.getElementById('q-progress');
+            const btnPrevQuestion = document.getElementById('btn-prev-question');
+            const btnRestart = document.getElementById('btn-restart-test');
+            
+            const rTitle = document.getElementById('r-title');
+            const rDesc = document.getElementById('r-desc');
+            const rList = document.getElementById('r-list');
+            const rCta = document.getElementById('r-cta');
+            const rThesesList = document.getElementById('r-theses');
+
+            if(!btnStart) return;
+
+            const questions = [
+                {
+                    q: "Насколько у вас сейчас понятна реальная ситуация с деньгами в бизнесе?",
+                    opts: [
+                        { text: "Часто не понимаю, сколько денег реально свободно", s: 1 },
+                        { text: "Вижу остатки на счетах, но заранее движение денег не планирую", s: 2 },
+                        { text: "Есть понимание по деньгам на ближайший период", s: 3 },
+                        { text: "Деньги и платежи контролируются регулярно и заранее", s: 4 }
+                    ]
+                },
+                {
+                    q: "Можете ли вы точно сказать, сколько ваш бизнес реально зарабатывает за месяц?",
+                    opts: [
+                        { text: "Нет, понимаю это скорее интуитивно", s: 1 },
+                        { text: "Ориентируюсь по остатку денег на счете", s: 2 },
+                        { text: "Примерно понимаю прибыль, но данные не всегда точные", s: 3 },
+                        { text: "Да, у меня есть регулярная управленческая картина по прибыли", s: 4 }
+                    ]
+                },
+                {
+                    q: "Насколько вам понятно, какие направления, продукты или услуги приносят основную прибыль?",
+                    opts: [
+                        { text: "Не понимаю", s: 1 },
+                        { text: "Есть ощущение, но без точных цифр", s: 2 },
+                        { text: "Частично вижу по отдельным направлениям", s: 3 },
+                        { text: "Да, вижу это в отчетности", s: 4 }
+                    ]
+                },
+                {
+                    q: "Как у вас сейчас принимаются решения по расходам, найму и развитию?",
+                    opts: [
+                        { text: "В основном по ситуации и ощущениям", s: 1 },
+                        { text: "По опыту и здравому смыслу, но без расчетной модели", s: 2 },
+                        { text: "Иногда считаем, но не по всем решениям", s: 3 },
+                        { text: "Ключевые решения опираются на финансовые расчеты", s: 4 }
+                    ]
+                },
+                {
+                    q: "Есть ли у вас система планирования и сравнения факта с планом?",
+                    opts: [
+                        { text: "Нет", s: 1 },
+                        { text: "План есть, но формально и нерегулярно", s: 2 },
+                        { text: "Частично сравниваем план и факт", s: 3 },
+                        { text: "Да, план-факт анализ ведется регулярно", s: 4 }
+                    ]
+                },
+                {
+                    q: "Как сейчас собирается управленческая отчетность?",
+                    opts: [
+                        { text: "Ее нет или она собирается хаотично", s: 1 },
+                        { text: "Все держится на ручных таблицах и одном человеке", s: 2 },
+                        { text: "Система есть, но в ней бывают задержки и ошибки", s: 3 },
+                        { text: "Отчетность собирается регулярно и ей можно доверять", s: 4 }
+                    ]
+                },
+                {
+                    q: "Что из этого лучше всего описывает вашу текущую ситуацию?",
+                    opts: [
+                        { text: "Бизнес работает, но в финансах много хаоса", s: 1 },
+                        { text: "Деньги идут, но прибыль и эффективность не до конца прозрачны", s: 2 },
+                        { text: "База уже есть, но сложно управлять ростом и новыми решениями", s: 3 },
+                        { text: "Система в целом есть, но хочу усилить качество управления", s: 4 }
+                    ]
+                },
+                {
+                    q: "Что для вас сейчас важнее всего решить в ближайшие месяцы?",
+                    opts: [
+                        { text: "Навести порядок в деньгах и платежах", s: 1 },
+                        { text: "Понять реальную прибыль бизнеса", s: 2 },
+                        { text: "Увидеть эффективность направлений и точки потерь", s: 3 },
+                        { text: "Просчитывать решения по росту, найму и развитию", s: 4 }
+                    ]
+                }
+            ];
+
+            const resultsData = [
+                {
+                    max: 14,
+                    title: "Вам нужна базовая финансовая опора",
+                    desc: "Сначала нужно навести порядок в деньгах и базовой управленческой отчетности. Без этого этапа бизнес уязвим к кассовым разрывам.",
+                    tools: ["ДДС", "Платежный календарь", "Базовый ОПиУ", "Единый контур управленческих данных"],
+                    cta: "Разобрать, как собрать такую систему под ваш бизнес"
+                },
+                {
+                    max: 24,
+                    title: "Вам нужна прозрачность прибыли и направлений",
+                    desc: "База уже есть, но не хватает прозрачности по прибыли, направлениям и эффективности. Бизнес растет, и ручной контроль уже не справляется.",
+                    tools: ["ОПиУ", "Аналитика по направлениям", "План-факт анализ", "Дашборд ключевых показателей"],
+                    cta: "Разобрать, как собрать такую систему под ваш бизнес"
+                },
+                {
+                    max: 32,
+                    title: "Вам нужна система управления ростом",
+                    desc: "Базовая система уже работает. Сейчас главная задача - внедрить инструменты для просчета решений, оценки гипотез и безопасного управления развитием.",
+                    tools: ["Финансовая модель", "Сценарный расчет решений", "План-факт по ключевым целям", "Управленческий дашборд собственника"],
+                    cta: "Разобрать, как собрать такую систему под ваш бизнес"
+                }
+            ];
+
+            let currentStep = 0;
+            let userAnswers = new Array(questions.length).fill(0);
+
+            function getPersonalizedTheses(answers, categoryIndex) {
+                const theses = [];
+                if (categoryIndex === 0) {
+                    if (answers[0] <= 2) theses.push("сейчас у вас нет полной ясности по свободным деньгам");
+                    if (answers[1] <= 2) theses.push("прибыль и движение денег пока не разделены управленчески");
+                    if (answers[5] <= 2) theses.push("отчетность либо отсутствует, либо собирается нестабильно");
+                    if (theses.length === 0) theses.push("базовый контроль денег требует ручного вмешательства");
+                } else if (categoryIndex === 1) {
+                    if (answers[1] <= 3) theses.push("прибыль бизнеса пока не полностью прозрачна");
+                    if (answers[2] <= 3) theses.push("не хватает аналитики по направлениям и точкам эффективности");
+                    if (answers[5] <= 3 || answers[4] <= 2) theses.push("управленческих данных уже недостаточно для ручного контроля");
+                    if (theses.length === 0) theses.push("ручной контроль уже не дает нужной управленческой ясности");
+                } else {
+                    if (answers[0] >= 3 && answers[1] >= 3) theses.push("базовая финансовая система у вас уже сформирована");
+                    if (answers[3] <= 3) theses.push("следующий этап для вас - просчитывать решения до их запуска");
+                    if (answers[7] >= 3) theses.push("для роста не хватает сценарной и модельной опоры");
+                    if (theses.length === 0) theses.push("система готова к внедрению инструментов прогнозирования");
+                }
+                return theses.slice(0, 3);
+            }
+
+            function renderQuestion() {
+                const data = questions[currentStep];
+                qTitle.textContent = data.q;
+                qCurrent.textContent = currentStep + 1;
+                qProgress.style.width = `${((currentStep) / questions.length) * 100}%`;
+                
+                if (currentStep === 0) {
+                    btnPrevQuestion.classList.add('hidden');
+                } else {
+                    btnPrevQuestion.classList.remove('hidden');
+                }
+                
+                qOptions.innerHTML = '';
+                data.opts.forEach((opt, index) => {
+                    const isSelected = userAnswers[currentStep] === opt.s;
+                    const btn = document.createElement('button');
+                    
+                    let baseClasses = 'w-full text-left p-4 md:p-5 rounded-xl border bg-brand-card transition-all text-brand-text text-sm md:text-base font-medium group flex items-center gap-4 ';
+                    if (isSelected) {
+                        baseClasses += 'border-brand-accent bg-white shadow-sm';
+                    } else {
+                        baseClasses += 'border-brand-dark/10 hover:border-brand-accent/50 hover:bg-white';
+                    }
+                    btn.className = baseClasses;
+                    
+                    const dotOpacity = isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-50';
+                    const circleBorder = isSelected ? 'border-brand-accent' : 'border-brand-dark/20 group-hover:border-brand-accent/50';
+
+                    btn.innerHTML = `
+                        <div class="w-5 h-5 rounded-full border-2 ${circleBorder} flex-shrink-0 transition-colors flex items-center justify-center">
+                            <div class="w-2.5 h-2.5 rounded-full bg-brand-accent ${dotOpacity} transition-opacity"></div>
+                        </div>
+                        <span>${opt.text}</span>
+                    `;
+                    
+                    btn.addEventListener('click', () => handleAnswer(opt.s, btn));
+                    qOptions.appendChild(btn);
+                });
+            }
+
+            function handleAnswer(points, btn) {
+                userAnswers[currentStep] = points;
+                
+                // Визуальная фиксация ответа
+                const allBtns = qOptions.querySelectorAll('button');
+                allBtns.forEach(b => {
+                    b.className = 'w-full text-left p-4 md:p-5 rounded-xl border border-brand-dark/10 bg-brand-card transition-all text-brand-text text-sm md:text-base font-medium group flex items-center gap-4';
+                    const dot = b.querySelector('.bg-brand-accent');
+                    const circle = dot.parentElement;
+                    dot.classList.remove('opacity-100');
+                    dot.classList.add('opacity-0');
+                    circle.classList.remove('border-brand-accent');
+                    circle.classList.add('border-brand-dark/20');
+                });
+                
+                btn.className = 'w-full text-left p-4 md:p-5 rounded-xl border border-brand-accent bg-white shadow-sm transition-all text-brand-text text-sm md:text-base font-medium group flex items-center gap-4';
+                const activeDot = btn.querySelector('.bg-brand-accent');
+                activeDot.classList.remove('opacity-0');
+                activeDot.classList.add('opacity-100');
+                activeDot.parentElement.classList.remove('border-brand-dark/20');
+                activeDot.parentElement.classList.add('border-brand-accent');
+
+                // Плавный автоматический переход
+                setTimeout(() => {
+                    screenQuestion.classList.remove('opacity-100');
+                    screenQuestion.classList.add('opacity-0');
+                    
+                    setTimeout(() => {
+                        currentStep++;
+                        if (currentStep < questions.length) {
+                            renderQuestion();
+                            screenQuestion.classList.remove('opacity-0');
+                            screenQuestion.classList.add('opacity-100');
+                        } else {
+                            showResult();
+                        }
+                    }, 300);
+                }, 350);
+            }
+
+            function showResult() {
+                screenQuestion.classList.add('hidden');
+                screenResult.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    screenResult.classList.remove('opacity-0');
+                    screenResult.classList.add('opacity-100');
+                }, 50);
+
+                const totalScore = userAnswers.reduce((a, b) => a + b, 0);
+                let resultIndex = 2;
+                if (totalScore <= 14) resultIndex = 0;
+                else if (totalScore <= 24) resultIndex = 1;
+                
+                const res = resultsData[resultIndex];
+                
+                rTitle.textContent = res.title;
+                rDesc.textContent = res.desc;
+                rCta.textContent = res.cta;
+                
+                // Рендер тезисов
+                const theses = getPersonalizedTheses(userAnswers, resultIndex);
+                rThesesList.innerHTML = '';
+                theses.forEach(th => {
+                    rThesesList.innerHTML += `<li class="pl-1">${th}</li>`;
+                });
+                
+                // Рендер инструментов
+                rList.innerHTML = '';
+                res.tools.forEach(tool => {
+                    rList.innerHTML += `<li class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-brand-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        ${tool}
+                    </li>`;
+                });
+            }
+
+            btnPrevQuestion.addEventListener('click', () => {
+                if (currentStep > 0) {
+                    screenQuestion.classList.remove('opacity-100');
+                    screenQuestion.classList.add('opacity-0');
+                    
+                    setTimeout(() => {
+                        currentStep--;
+                        renderQuestion();
+                        screenQuestion.classList.remove('opacity-0');
+                        screenQuestion.classList.add('opacity-100');
+                    }, 300);
+                }
+            });
+
+            btnRestart.addEventListener('click', () => {
+                userAnswers.fill(0);
+                currentStep = 0;
+                
+                screenResult.classList.remove('opacity-100');
+                screenResult.classList.add('opacity-0');
+                
+                setTimeout(() => {
+                    screenResult.classList.add('hidden');
+                    screenStart.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        screenStart.classList.remove('opacity-0');
+                        screenStart.classList.add('opacity-100');
+                    }, 50);
+                }, 300);
+            });
+
+            btnStart.addEventListener('click', () => {
+                screenStart.classList.add('hidden');
+                screenQuestion.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    screenQuestion.classList.remove('opacity-0');
+                    screenQuestion.classList.add('opacity-100');
+                    renderQuestion();
+                }, 50);
+            });
+        });
+
+        // 7. Логика интерактивного коммерческого предложения
+        document.addEventListener('DOMContentLoaded', () => {
+            const cardsContainer = document.getElementById('proposal-cards');
+            const detailContainer = document.getElementById('proposal-detail');
+            
+            if (!cardsContainer || !detailContainer) return;
+
+            const proposalsData = [
+                {
+                    id: "scenario-1",
+                    title: "Не хватает свободных денег",
+                    short: "Выручка есть, но денег на платежи постоянно не хватает, всё на ручном контроле.",
+                    situation: [
+                        "выручка есть, но денег на обязательные платежи постоянно не хватает",
+                        "платежи держатся на ручном контроле",
+                        "кассовые разрывы возникают неожиданно",
+                        "у собственника нет ясной картины по движению денег"
+                    ],
+                    scope: [
+                        "разбор текущего движения денег",
+                        "сбор и настройка ддс",
+                        "внедрение платежного календаря",
+                        "правила приоритизации платежей",
+                        "базовая логика контроля ликвидности"
+                    ],
+                    start: "диагностическая сессия по текущему управлению деньгами, разбор кассовых разрывов и точек потери контроля, запуск базового контура контроля денег.",
+                    result: [
+                        "понятную картину движения денег",
+                        "более предсказуемое управление платежами",
+                        "снижение хаоса в ручных решениях",
+                        "основу для финансовой управляемости"
+                    ],
+                    fits: [
+                        "когда деньги в бизнесе есть, но ими трудно управлять",
+                        "когда постоянно приходится тушить срочные платежные ситуации",
+                        "когда нет прогноза по денежному потоку"
+                    ],
+                    notFits: [
+                        "когда у бизнеса уже есть стабильный и работающий контур управления деньгами",
+                        "когда основная проблема не в деньгах, а в непрозрачной прибыльности направлений",
+                        "когда нужен не базовый контроль денег, а система роста через модель"
+                    ]
+                },
+                {
+                    id: "scenario-2",
+                    title: "Не видна реальная прибыль",
+                    short: "По остаткам на счете сложно понять, прибыльный бизнес или нет, деньги и прибыль смешиваются.",
+                    situation: [
+                        "по остаткам на счете сложно понять, прибыльный бизнес или нет",
+                        "деньги и прибыль смешиваются",
+                        "непонятно, сколько бизнес реально зарабатывает",
+                        "отчетность есть, но не дает управленческой ясности"
+                    ],
+                    scope: [
+                        "сбор управленческого опиу",
+                        "разделение прибыли и денежного потока",
+                        "настройка логики учета доходов и расходов",
+                        "выстраивание управленческой отчетности",
+                        "базовый контур регулярного анализа"
+                    ],
+                    start: "диагностика текущей отчетности, разбор причин, почему прибыль не читается по цифрам, сборка базовой управленческой картины по прибыли.",
+                    result: [
+                        "более понятную картину реальной прибыли",
+                        "основу для решений не по ощущениям, а по цифрам",
+                        "разделение кассы и прибыли",
+                        "рост управленческой прозрачности"
+                    ],
+                    fits: [
+                        "когда прибыль бизнеса не видна в управленческой логике",
+                        "когда ориентир идет по остаткам на счете",
+                        "когда у собственника нет уверенности, сколько бизнес реально зарабатывает"
+                    ],
+                    notFits: [
+                        "когда опиу уже собран и работает устойчиво",
+                        "когда прибыль понятна, но нет детализации по направлениям",
+                        "когда основная задача связана с ростом, а не с базовой прозрачностью прибыли"
+                    ]
+                },
+                {
+                    id: "scenario-3",
+                    title: "Непонятно, какие направления зарабатывают",
+                    short: "Бизнес растет, но сложно понять, что приносит прибыль, а что съедает ресурс.",
+                    situation: [
+                        "выручка есть, но по направлениям нет прозрачности",
+                        "сложно понять, что приносит прибыль, а что съедает ресурс",
+                        "решения по продуктам, подразделениям или направлениям принимаются без точной аналитики",
+                        "бизнес растет, но неясно за счет чего именно"
+                    ],
+                    scope: [
+                        "аналитика по направлениям",
+                        "управленческий разрез по продуктов, услугам или подразделениям",
+                        "план-факт анализ",
+                        "настройка ключевых метрик эффективности",
+                        "дашборд для собственника"
+                    ],
+                    start: "разбор текущей управленческой структуры бизнеса, определение ключевых единиц аналитики, настройка базовой логики отчетности по направлениям.",
+                    result: [
+                        "понимание, где бизнес реально зарабатывает",
+                        "видимость слабых и сильных направлений",
+                        "более точные решения по фокусу и развитию",
+                        "снижение управленческой слепоты"
+                    ],
+                    fits: [
+                        "когда бизнес многосоставной",
+                        "когда есть несколько направлений, продуктов или подразделений",
+                        "когда не хватает прозрачности по эффективности внутри бизнеса"
+                    ],
+                    notFits: [
+                        "когда бизнес еще не вышел на уровень, где нужна детализация по направлениям",
+                        "когда главная проблема - хаос в деньгах и отсутствие базового контроля",
+                        "когда нет даже базовой отчетной логики, на которую можно опереться"
+                    ]
+                },
+                {
+                    id: "scenario-4",
+                    title: "Нужна финансовая система для роста",
+                    short: "Базовый учет есть, но его недостаточно для безопасного масштабирования и новых решений.",
+                    situation: [
+                        "базовый учет есть, но он не помогает управлять развитием",
+                        "решения по найму, масштабированию и новым направлениям сложно просчитывать",
+                        "нет финансовой модель",
+                        "собственнику нужна не только отчетность, но и опора для роста"
+                    ],
+                    scope: [
+                        "разбор текущей финансовой системы",
+                        "финансовая модель",
+                        "сценарные расчеты",
+                        "план-факт по целям",
+                        "дашборд собственника",
+                        "настройка логики регулярного управленческого цикла"
+                    ],
+                    start: "диагностическая сессия по финансовой зрелости бизнеса, разбор решений, которые сейчас принимаются без расчетной опоры, проектирование управленческой модели роста.",
+                    result: [
+                        "возможность считать ключевые решения до запуска",
+                        "более устойчивое управление ростом",
+                        "снижение цены ошибок в развитии",
+                        "управленческую опору для масштабирования"
+                    ],
+                    fits: [
+                        "когда база уже есть, но ее недостаточно для роста",
+                        "когда бизнесу нужны сценарии и модель, а не только отчеты",
+                        "когда собственник принимает решения с высоким финансовым весом"
+                    ],
+                    notFits: [
+                        "когда в бизнесе еще нет даже базовой прозрачности по деньгам и прибыли",
+                        "когда нужна не модель роста, а наведение порядка в базе",
+                        "когда проблема лежит в первичном управленческом учете, а не в развитии"
+                    ]
+                }
+            ];
+
+            // Рендер карточек
+            proposalsData.forEach((data, index) => {
+                const card = document.createElement('div');
+                card.className = 'proposal-card p-6 md:p-8 rounded-2xl border border-brand-dark/10 bg-brand-card hover:border-brand-accent/40 hover:bg-white cursor-pointer transition-all group flex flex-col h-full';
+                card.dataset.id = data.id;
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-5">
+                        <div class="w-10 h-10 rounded-full bg-brand-dark/5 flex items-center justify-center text-brand-dark/60 font-bold font-mono text-sm group-hover:bg-brand-accent/10 group-hover:text-brand-accent transition-colors">0${index + 1}</div>
+                        <div class="w-5 h-5 rounded-full border-2 border-brand-dark/20 transition-colors flex items-center justify-center indicator shrink-0 mt-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-brand-accent opacity-0 transition-opacity dot"></div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3 pr-4">${data.title}</h3>
+                    <p class="text-brand-text/70 text-sm leading-relaxed mt-auto">${data.short}</p>
+                `;
+                
+                card.addEventListener('click', () => {
+                    console.log(`Analytics: выбор сценария ${index + 1}`);
+                    if (typeof dataLayer !== 'undefined') {
+                        dataLayer.push({'event': 'proposal_scenario_select', 'scenario': index + 1});
+                    }
+                    openProposal(data.id, card);
+                });
+                
+                cardsContainer.appendChild(card);
+            });
+
+            // Наблюдатель для аналитики (просмотр блока)
+            const proposalObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    console.log('Analytics: просмотр блока интерактивного КП');
+                    if (typeof dataLayer !== 'undefined') {
+                        dataLayer.push({'event': 'proposal_block_view'});
+                    }
+                    proposalObserver.disconnect();
+                }
+            }, { threshold: 0.2 });
+            proposalObserver.observe(document.getElementById('interactive-proposal'));
+
+            function openProposal(id, activeCard) {
+                // Сброс стилей всех карточек
+                document.querySelectorAll('.proposal-card').forEach(c => {
+                    c.classList.remove('border-brand-accent', 'bg-white', 'shadow-md', 'ring-1', 'ring-brand-accent/30');
+                    c.classList.add('border-brand-dark/10', 'bg-brand-card');
+                    c.querySelector('.indicator').classList.remove('border-brand-accent');
+                    c.querySelector('.indicator').classList.add('border-brand-dark/20');
+                    c.querySelector('.dot').classList.remove('opacity-100');
+                    c.querySelector('.dot').classList.add('opacity-0');
+                    c.querySelector('.text-brand-dark\\/60')?.classList.replace('text-brand-dark/60', 'text-brand-accent');
+                });
+                
+                // Активация выбранной карточки
+                activeCard.classList.remove('border-brand-dark/10', 'bg-brand-card');
+                activeCard.classList.add('border-brand-accent', 'bg-white', 'shadow-md', 'ring-1', 'ring-brand-accent/30');
+                activeCard.querySelector('.indicator').classList.remove('border-brand-dark/20');
+                activeCard.querySelector('.indicator').classList.add('border-brand-accent');
+                activeCard.querySelector('.dot').classList.remove('opacity-0');
+                activeCard.querySelector('.dot').classList.add('opacity-100');
+
+                const data = proposalsData.find(p => p.id === id);
+                
+                // Плавное скрытие и обновление контента
+                detailContainer.classList.remove('opacity-100');
+                detailContainer.classList.add('opacity-0');
+                
+                setTimeout(() => {
+                    detailContainer.innerHTML = `
+                        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12">
+                            <!-- Левая колонка (состав работы) -->
+                            <div class="lg:col-span-7 space-y-8">
+                                <div>
+                                    <h4 class="text-xs font-bold text-brand-dark/50 uppercase tracking-widest mb-3">с какой ситуацией обычно приходят:</h4>
+                                    <ul class="space-y-2 text-brand-text text-sm md:text-base list-disc list-inside marker:text-brand-accent/40">
+                                        ${data.situation.map(i => `<li>${i}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-xs font-bold text-brand-dark/50 uppercase tracking-widest mb-3">что может входить в работу:</h4>
+                                    <ul class="space-y-2 text-brand-text text-sm md:text-base list-disc list-inside marker:text-brand-accent/40">
+                                        ${data.scope.map(i => `<li>${i}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-brand-bg/60 p-5 md:p-6 rounded-xl border border-brand-dark/5">
+                                    <h4 class="text-xs font-bold text-brand-dark/50 uppercase tracking-widest mb-2">с чего обычно начинается работа:</h4>
+                                    <p class="text-brand-text font-medium text-sm md:text-base leading-relaxed">${data.start}</p>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-xs font-bold text-brand-dark/50 uppercase tracking-widest mb-3">что получает бизнес на выходе:</h4>
+                                    <ul class="space-y-2 text-brand-dark font-medium text-sm md:text-base list-disc list-inside marker:text-brand-accent">
+                                        ${data.result.map(i => `<li>${i}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Правая колонка (квалификация и CTA) -->
+                            <div class="lg:col-span-5 space-y-6">
+                                <div class="bg-green-50/60 p-5 md:p-6 rounded-xl border border-green-100">
+                                    <h4 class="text-xs font-bold text-green-800/60 uppercase tracking-widest mb-3">когда этот формат подходит:</h4>
+                                    <ul class="space-y-2 text-green-900 text-sm md:text-[15px] list-disc list-inside marker:text-green-500/50 leading-relaxed">
+                                        ${data.fits.map(i => `<li>${i}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-red-50/60 p-5 md:p-6 rounded-xl border border-red-100">
+                                    <h4 class="text-xs font-bold text-red-800/60 uppercase tracking-widest mb-3">когда этот формат, скорее всего, не подходит:</h4>
+                                    <ul class="space-y-2 text-red-900/90 text-sm md:text-[15px] list-disc list-inside marker:text-red-400/50 leading-relaxed">
+                                        ${data.notFits.map(i => `<li>${i}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div class="pt-4">
+                                    <a href="#contact" class="proposal-cta inline-flex w-full px-8 py-4 bg-brand-accent text-white rounded-xl font-semibold hover:bg-[#1E5B63] transition-all shadow-lg shadow-brand-accent/20 justify-center text-center">
+                                        Обсудить этот формат работы
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Аналитика на кнопку внутри сценария
+                    detailContainer.querySelector('.proposal-cta').addEventListener('click', () => {
+                        console.log(`Analytics: клик по CTA внутри сценария ${id}`);
+                        if (typeof dataLayer !== 'undefined') {
+                            dataLayer.push({'event': 'proposal_cta_click', 'scenario': id});
+                        }
+                    });
+
+                    detailContainer.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        detailContainer.classList.remove('opacity-0');
+                        detailContainer.classList.add('opacity-100');
+                        
+                        // Мягкий скролл, если блок не помещается на экране телефона
+                        const rect = detailContainer.getBoundingClientRect();
+                        if (rect.bottom > window.innerHeight) {
+                            window.scrollBy({ top: rect.top - 100, behavior: 'smooth' });
+                        }
+                    }, 50);
+                    
+                }, 300);
+            }
+        });
+    </script>
+</body>
+</html>
